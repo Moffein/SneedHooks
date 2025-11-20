@@ -8,7 +8,7 @@ using System;
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
 namespace SneedHooks
 {
-    [BepInPlugin("com.RiskyLives.SneedHooks", "SneedHooks", "1.0.0")]
+    [BepInPlugin("com.RiskyLives.SneedHooks", "SneedHooks", "1.0.1")]
     public class SneedHooksPlugin : BaseUnityPlugin
     {
         private void Awake()
