@@ -45,10 +45,12 @@ namespace SneedHooks
             ))
             {
                 c = new ILCursor(il);
-                if (c.TryGotoNext(
+                // Emit after the stloc so the vanilla `ldfld damage; stloc` pair stays intact for other mods' IL hooks (MoreStats).
+                if (c.TryGotoNext(MoveType.After,
                      x => x.MatchStloc(targetIndex)
                     ))
                 {
+                    c.Emit(OpCodes.Ldloc, targetIndex);
                     c.Emit(OpCodes.Ldarg_0);    //self
                     c.Emit(OpCodes.Ldarg_1);    //damageInfo
                     c.EmitDelegate<Func<float, HealthComponent, DamageInfo, float>>((origDamage, victimHealth, damageInfo) =>
@@ -75,6 +77,7 @@ namespace SneedHooks
                         }
                         return newDamage;
                     });
+                    c.Emit(OpCodes.Stloc, targetIndex);
                     matched = true;
                 }
             }
